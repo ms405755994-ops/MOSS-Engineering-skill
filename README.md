@@ -11,7 +11,7 @@ MOSS is distributed through this repository's Git-backed plugin marketplace. Eac
 Run these commands in a terminal:
 
 ```bash
-codex plugin marketplace add ms405755994-ops/MOSS-Engineering-skill --ref main
+codex plugin marketplace add ms405755994-ops/MOSS-Engineering-skill --ref main --sparse .agents/plugins --sparse plugin
 codex plugin marketplace list
 ```
 
