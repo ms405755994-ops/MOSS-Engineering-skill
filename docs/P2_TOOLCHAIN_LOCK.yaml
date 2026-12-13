@@ -1,0 +1,85 @@
+schema: 1
+project: MOSS-Engineering-skill
+# Historical P2 validation provenance. Stage and version fields describe the
+# work that established these pins. The product version is in plugin.json.
+stage: P2-R7
+status: PASS
+scope: pinned optional Windows toolchain for the local portable candidate
+core_requires_local_tools: false
+packaged_qa: report-only PowerShell scripts with local lock and explicit project scope
+historical_acceptance: P2-R3/R4 and P2-R5/R6 retained at their original evidence scope
+# Historical P2 source and candidate versions.
+source_version: '0.1.1'
+candidate_target: '0.1.2'
+identity_policy: external-pinned-binding-v1
+tools:
+  openspec:
+    status: PASS
+    source: https://github.com/Fission-AI/OpenSpec/releases/tag/v2.3.0
+    license: MIT
+    target: '2.3.0'
+    observed: '2.3.0'
+    install: official Windows x64 standalone ZIP, extracted to dedicated tool directory
+    binary: '%LOCALAPPDATA%/MOSS-Engineering-tools/openspec/openspec.exe'
+    archive_sha256: '82d1488b41f59c0dbbe512e1bd0ace92d35907a15275e8d9544f1d39db9c5f87'
+    binary_sha256: '998738547190fb2fc786a8d5db67a5e34108ddb947d35b078458859fb56404eb'
+    verify: ['openspec.exe version', 'openspec.exe validate --all --no-interactive --json']
+    update: acquire a separately reviewed pinned release and verify SHA-256 before replacing
+    fallback: use the existing approved project change record with a single task checklist
+  superpowers:
+    status: PASS
+    source: https://github.com/obra/superpowers/releases/tag/v7.1.0
+    repository: https://github.com/obra/superpowers
+    upstream_commit: '522986dabe61efd8bee711a6ffe30df679cf6195'
+    license: MIT
+    target: '7.1.0'
+    observed: '7.1.0'
+    previous_target: '7.0.2'
+    approval: 'User approval, P2-R3/R4, 2026-12-12 Asia/Shanghai'
+    previous_lock: 'docs/history/P2_TOOLCHAIN_LOCK.7.0.2.yaml'
+    previous_private_lock_sha256: '94fa9674a84ad1eca85539c9ae981e031cd6aca1f7ba17ef40c700683fdce997'
+    previous_lock_sha256: 'c2765f041875ddd45323cf9e0066b4bd1bf9d5e65848f45f521b5b54211e35e6'
+    historical_failure_report: 'docs/history/P2_INTEGRATION_REPORT.sanitized.md'
+    historical_failure_evidence: 'Local archive; not distributed'
+    prior_provenance_sha256: 'a3e0752fb4e862e2adb0c593cbef923a119c99c75202ee32baddd3d759100462'
+    prior_runtime_evidence_sha256: 'f4d9637801fe3f49a2599ae3c863035f01b6ce19cb765685c341a64318dd1d7d'
+    manifest_sha256: '9d0eb24b35fd14329834a9159365aee32654176de30f78016aa0a85898c7d9b2'
+    install: official desktop marketplace under the active secondary profile
+    acceptance_environment: Windows x64, native Codex CLI 0.177.1, isolated profile with exact secondary snapshot
+    accepted_scope: isolated explicit skill reads and TDD, debugging, direct review, verification, worktrees and OpenSpec collaboration fixture
+    unverified: [native online automatic selection, delegated reviewer subagents, other platforms, remote branch enforcement]
+    verify: check cached manifest, then use host-level evidence to establish current skill invocation
+    update: accept a version change only after independent review and explicit approval
+    fallback: use MOSS execution guidance and mark upstream automation BLOCKED
+  gitleaks:
+    status: PASS
+    source: https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1
+    license: MIT
+    target: '8.30.1'
+    observed: '8.30.1'
+    binary: '%LOCALAPPDATA%/MOSS-Engineering-tools/gitleaks/8.30.1/gitleaks.exe'
+    official_archive_sha256: 'd29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e'
+    binary_sha256: '17157e2ee8b76fc8b1d8bee607a250e34b8a8023c8bc81822d4b5ee4d78fcb7c'
+    install: verify the official Windows x64 release ZIP and extract to the dedicated version directory
+    verify: ['gitleaks version', 'gitleaks dir --redact=100', 'gitleaks git --redact=100']
+    update: acquire a separately reviewed release and pin its digest
+    fallback: mark secret scanning BLOCKED
+  semgrep:
+    status: PASS
+    source: https://pypi.org/project/semgrep/1.189.0/
+    repository: https://github.com/semgrep/semgrep
+    license: LGPL-2.1-or-later
+    target: '1.189.0'
+    observed: '1.189.0'
+    python: '3.11.9'
+    binary: '%LOCALAPPDATA%/MOSS-Engineering-tools/semgrep/1.189.0/Scripts/semgrep.exe'
+    official_win_x64_wheel_sha256: '407559c7eca3c2f543e3eb03def3fb5da8166a2e50f2f4015a84b175e28f5ab1'
+    runtime_sha256: 'f4d832a508f1c248234e3bb2643b3ae6fc9499a485be8c51b9b7ff2823210e11'
+    runtime_scope: reviewed Windows venv files, console launcher bindings, base Python root files, standard library and DLLs
+    runtime_override: separately review the target installation and supply its approved SHA-256 when the venv layout or platform changes
+    launcher_sha256: 'ca52ff7cace59bc3e3190dfc68c01e7702b17c7646c4f19e58805677dfe6d5fe'
+    pip_install_receipt_sha256: 'ed5c4e7725c3562966a75947483ccacefaaa12658e2dc64512914e6621cb3262'
+    install: dedicated Windows x64 venv and verified PyPI wheel, with wheel-only dependencies
+    verify: ['semgrep --version', 'semgrep scan using a local rule with metrics off and no autofix']
+    update: build and verify a replacement version in a separate venv
+    fallback: mark static scanning BLOCKED

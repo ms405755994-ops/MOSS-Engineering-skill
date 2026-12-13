@@ -1,0 +1,54 @@
+schema: 1
+project: MOSS-Engineering-skill
+stage: P2
+status: BLOCKED
+source_version: '0.1.1'
+candidate_target: '0.1.2'
+identity_policy: external-pinned-binding-v1
+tools:
+  openspec:
+    status: PASS
+    source: https://github.com/Fission-AI/OpenSpec/releases/tag/v2.3.0
+    license: MIT
+    target: '2.3.0'
+    observed: '2.3.0'
+    install: official Windows x64 standalone ZIP, extracted to dedicated tool directory
+    binary: '%LOCALAPPDATA%/MOSS-Engineering-tools/openspec/openspec.exe'
+    archive_sha256: '82d1488b41f59c0dbbe512e1bd0ace92d35907a15275e8d9544f1d39db9c5f87'
+    binary_sha256: '998738547190fb2fc786a8d5db67a5e34108ddb947d35b078458859fb56404eb'
+    verify: ['openspec.exe version', 'openspec.exe validate --all --no-interactive --json']
+    update: acquire a separately reviewed pinned release and verify SHA-256 before replacing
+    fallback: use the existing approved project change record
+  superpowers:
+    status: FAIL
+    source: https://github.com/obra/superpowers/releases/tag/v7.0.2
+    license: MIT
+    target: '7.0.2'
+    observed: '7.1.0'
+    manifest_sha256: '9d0eb24b35fd14329834a9159365aee32654176de30f78016aa0a85898c7d9b2'
+    install: official desktop marketplace under the active secondary profile
+    verify: check cached manifest version, then discover and explicitly invoke each required skill
+    update: accept a version change only after independent review
+    fallback: use MOSS execution guidance with Superpowers runtime marked unavailable for the pin
+  gitleaks:
+    status: UNVERIFIED
+    source: https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1
+    license: MIT
+    target: '8.30.1'
+    official_archive_sha256: 'd29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e'
+    install: verify the Windows x64 release archive, then extract under the dedicated 8.30.1 directory
+    verify: ['gitleaks version', 'gitleaks dir --redact=100', 'gitleaks git --redact=100']
+    update: acquire a separately reviewed release and pin its digest
+    fallback: mark secret scanning BLOCKED
+  semgrep:
+    status: UNVERIFIED
+    source: https://pypi.org/project/semgrep/1.189.0/
+    repository: https://github.com/semgrep/semgrep
+    license: LGPL-2.1-or-later
+    target: '1.189.0'
+    python: '3.11.9'
+    official_win_x64_wheel_sha256: '407559c7eca3c2f543e3eb03def3fb5da8166a2e50f2f4015a84b175e28f5ab1'
+    install: dedicated Windows x64 venv and verified wheel via Python 3.11
+    verify: ['semgrep --version', 'semgrep scan with a local rule and fixture']
+    update: build and verify a replacement version in a separate venv
+    fallback: mark static scanning BLOCKED

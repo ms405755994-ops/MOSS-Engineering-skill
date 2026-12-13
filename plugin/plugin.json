@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "moss-engineering-skill",
+  "version": "0.1.5",
+  "description": "A shared software-engineering workflow for ChatGPT and Codex: project context, requirements, architecture, disciplined coding, debugging, testing, security review, and reliable handoffs."
+}
