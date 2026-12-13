@@ -42,7 +42,7 @@ The desktop app can read a repository-scoped marketplace at `.agents/plugins/mar
    git clone https://github.com/ms405755994-ops/MOSS-Engineering-skill.git
    ```
 
-2. Open the cloned repository folder in a supported ChatGPT desktop Work mode or Codex desktop workflow.
+2. Open the cloned repository folder in ChatGPT desktop Work mode or in Codex within the ChatGPT desktop app.
 3. Restart the desktop app if the marketplace source is not yet listed.
 4. Open the Plugins Directory, choose **MOSS Engineering**, and install **MOSS Engineering Skill**.
 5. Start a new conversation or Codex session before testing.
