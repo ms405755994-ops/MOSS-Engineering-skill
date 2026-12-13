@@ -1,11 +1,43 @@
-# MOSS-Engineering-skill
+# MOSS Engineering Skill
 
-One engineering Agent Skill for ChatGPT and Codex. The local candidate supports project context, planning, implementation, debugging, verification and handover. The portable bundle omits deployment-specific identity. A trusted installed adapter may supply a separately pinned private binding.
+A portable software-engineering Agent Skill for Codex and supported ChatGPT desktop workflows. MOSS guides project context, requirements, architecture, implementation, debugging, verification, security review, and handover.
+
+## Install from the GitHub plugin marketplace
+
+MOSS is distributed through this repository's Git-backed Codex plugin marketplace. Each user adds the public repository to their own Codex installation; no MOSS account, API key, or access to the maintainer's OpenAI account is required.
+
+### Codex CLI
+
+Run these commands in a terminal:
+
+```bash
+codex plugin marketplace add ms405755994-ops/MOSS-Engineering-skill --ref main
+codex plugin marketplace list
+codex
+```
+
+In Codex, open the plugin browser with `/plugins`, choose **MOSS Engineering**, find **MOSS Engineering Skill**, and select **Install plugin**. Start a new session after installation.
+
+To refresh or remove the marketplace later:
+
+```bash
+codex plugin marketplace upgrade moss-engineering
+codex plugin marketplace remove moss-engineering
+```
+
+### ChatGPT desktop app / Codex desktop
+
+For a repository-scoped marketplace, clone this repository and open the repository folder in a supported ChatGPT desktop Work mode or Codex desktop workflow. Restart the desktop app, open the Plugins Directory, choose **MOSS Engineering**, and install **MOSS Engineering Skill**.
+
+The repository marketplace is a user-added Git source. It is not an entry in the universal public Plugins Directory shared by ChatGPT and Codex. Availability of repo marketplaces depends on the client surface and version. The universal directory is a separate publication and review process.
+
+See [installation details](docs/INSTALLATION.md), [privacy policy](PRIVACY.md), and [support / issue tracker](https://github.com/ms405755994-ops/MOSS-Engineering-skill/issues).
 
 ## Source and release layout
 
-- This directory is the canonical source and the local Git repository.
-- `plugin/` contains the portable manifest and the single packaged skill.
+- This directory is the canonical source and the public Git repository.
+- `plugin/` contains the portable plugin manifest and the single packaged skill.
+- `.agents/plugins/marketplace.json` declares the Git-backed repository marketplace.
 - `docs/` records project decisions, optional tool pins, and distribution procedures.
 - `scripts/` contains local packaging, evidence, and test helpers.
 - `dist/` contains generated candidates and detached test evidence. `backups/` contains the original P0 backup. Both are excluded from Git.
@@ -36,6 +68,6 @@ The second command uses the applicable handover JSON. For P0-R1, the completed r
 
 ## Status and boundaries
 
-The current development target is a local 0.1.5 candidate. See [project status](PROJECT_STATUS.md). Historical candidates remain under the local archives. GitHub publication awaits a license decision and authorization. Actual ChatGPT and Codex host verification requires independently observed events.
+The GitHub repository is public and distributed under the MIT License. The repository-scoped marketplace is configured for self-service installation. Actual installation and runtime acceptance in Codex and ChatGPT desktop remain **UNVERIFIED** until tested in those host clients. Publication to the universal public Plugins Directory is a separate process and is not claimed by this repository marketplace.
 
-The core skill uses approved project files and works without OpenSpec, Superpowers, Gitleaks or Semgrep. Optional automation is detected and version-checked for the current task. Missing automation is BLOCKED. Installation and host publishing require separate authorization.
+The core skill uses approved project files and works without OpenSpec, Superpowers, Gitleaks or Semgrep. Optional automation is detected and version-checked for the current task. Missing automation is BLOCKED. The plugin does not silently install optional third-party tools.

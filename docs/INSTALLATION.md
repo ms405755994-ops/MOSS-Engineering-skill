@@ -1,22 +1,72 @@
 # Installation and invocation
 
-The current formal private version is 0.1.1. The 0.1.2 ZIP in dist is a local candidate. Record the actual version loaded for any future authorized host test. The P0 installation notes preserve the historical 0.1.0 release evidence.
+MOSS is available from the public GitHub repository as a Git-backed Codex plugin marketplace. This route does not require the maintainer to publish through the universal OpenAI Plugins Directory.
 
-## ChatGPT
+## Codex CLI
 
-1. After approval to use the candidate, open the appropriate private plugin entry in the same authorized account.
-2. Install or enable it where required and start a fresh chat.
-3. Use the `@` picker to select the plugin or the skill where exposed. Record the selected item.
-4. Supply files through an authorized surface. Run an implicit positive and a negative control in separate fresh conversations.
+Requirements: a current Codex CLI version that supports plugin marketplaces and the `codex plugin marketplace` command.
 
-## Codex
+1. Add the repository marketplace:
 
-1. After approval to use the candidate, select the appropriate private plugin source in Codex desktop or use `/plugins` in Codex CLI.
-2. Start a fresh session. Select the skill in the desktop composer or use `$` or `/skills` where supported in CLI.
-3. For a separate filesystem-skill test, use an authorized isolated project's `.agents/skills/moss-engineering-skill/` path. Record that method separately from plugin loading.
-4. Record the selected skill, version, loaded resource evidence, and results for explicit, implicit positive, and negative cases.
+   ```bash
+   codex plugin marketplace add ms405755994-ops/MOSS-Engineering-skill --ref main
+   ```
 
-Optional tools are documented in [UPSTREAMS.md](UPSTREAMS.md). The plugin package does not install them.
+2. Confirm that Codex has registered the marketplace:
+
+   ```bash
+   codex plugin marketplace list
+   ```
+
+3. Start Codex and open the plugin browser:
+
+   ```bash
+   codex
+   ```
+
+   Then enter `/plugins`.
+
+4. Choose **MOSS Engineering**, select **MOSS Engineering Skill**, and choose **Install plugin**.
+5. Start a new Codex session and invoke the skill explicitly with `$moss-engineering-skill` or select it from the skill picker where supported.
+
+### Refresh or remove
+
+```bash
+codex plugin marketplace upgrade moss-engineering
+codex plugin marketplace remove moss-engineering
+```
+
+## ChatGPT desktop app / Codex desktop
+
+The desktop app can read a repository-scoped marketplace at `.agents/plugins/marketplace.json`.
+
+1. Clone the public repository:
+
+   ```bash
+   git clone https://github.com/ms405755994-ops/MOSS-Engineering-skill.git
+   ```
+
+2. Open the cloned repository folder in a supported ChatGPT desktop Work mode or Codex desktop workflow.
+3. Restart the desktop app if the marketplace source is not yet listed.
+4. Open the Plugins Directory, choose **MOSS Engineering**, and install **MOSS Engineering Skill**.
+5. Start a new conversation or Codex session before testing.
+
+Marketplace support and visibility can vary by client surface and version. This repository marketplace is a user-added Git source, not a listing in the universal public Plugins Directory. It should not be expected to appear automatically in ChatGPT web or in every account's global plugin search.
+
+## Direct Agent Skill installation (fallback)
+
+If a user's Codex client supports Agent Skills but not plugin marketplaces, install the Skill folder directly:
+
+- User-wide installation: copy `plugin/skills/moss-engineering-skill/` into `~/.agents/skills/moss-engineering-skill/`.
+- Project-only installation: copy it into `.agents/skills/moss-engineering-skill/` in the target repository.
+
+Start a new agent session after copying the folder. This fallback installs the Agent Skill, not the plugin marketplace entry.
+
+## Security and optional tools
+
+MOSS has no MOSS-operated login service or hosted backend. Users install from the public repository and run the Skill in their own host and project environment. Review the [privacy policy](../PRIVACY.md) before use.
+
+The core Skill remains usable with zero optional tools. OpenSpec, Superpowers, Gitleaks, and Semgrep are not silently installed by the plugin. Follow [UPSTREAMS.md](UPSTREAMS.md) and the [toolchain lock](P2_TOOLCHAIN_LOCK.yaml) before any separately authorized installation.
 
 ## Portable Windows QA
 

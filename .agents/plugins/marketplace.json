@@ -1,0 +1,31 @@
+{
+  "name": "moss-engineering",
+  "interface": {
+    "displayName": "MOSS Engineering"
+  },
+  "plugins": [
+    {
+      "name": "moss-engineering-skill",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/ms405755994-ops/MOSS-Engineering-skill.git",
+        "path": "./plugin",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools",
+      "interface": {
+        "displayName": "MOSS Engineering Skill",
+        "shortDescription": "A disciplined software-engineering workflow for Codex",
+        "longDescription": "Guides software-project work through project context, requirements, architecture, implementation, debugging, testing, security review, and reliable handoffs. Uses the project files and tools you authorize. Optional upstream tools are not installed automatically.",
+        "developerName": "ms405755994-ops",
+        "category": "Developer Tools",
+        "websiteURL": "https://github.com/ms405755994-ops/MOSS-Engineering-skill",
+        "privacyPolicyURL": "https://github.com/ms405755994-ops/MOSS-Engineering-skill/blob/main/PRIVACY.md"
+      }
+    }
+  ]
+}

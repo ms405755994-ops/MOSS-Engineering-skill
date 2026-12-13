@@ -1,11 +1,13 @@
 # Changelog
 
-## 0.1.5 local candidate
+## 0.1.5 local candidate / distribution update
 
 - Separate portable package identity and trusted private deployment bindings.
 - Classify engineering difficulty and recommend from the current host catalog.
 - Add bounded model API dispatch with adapter-level deadlines and durable engineering progress advice.
 - Show routing recommendations and independently verified runtime model observations in the shared evidence panel.
+- Add a repository-scoped Git-backed Codex plugin marketplace at `.agents/plugins/marketplace.json`.
+- Document GitHub marketplace installation, refresh, removal, and direct Agent Skill fallback. The packaged Skill content and version remain unchanged.
 
 ## 0.1.4 local candidate — 2026-12-12
 

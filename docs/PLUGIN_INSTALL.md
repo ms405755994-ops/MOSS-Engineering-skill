@@ -1,5 +1,7 @@
 # Private plugin release and packaging
 
+> **Historical reference only.** This document records the legacy private cloud release and its provenance. It is not the current public installation path. For the GitHub repository marketplace, use [Installation and invocation](INSTALLATION.md).
+
 ## Existing cloud release
 
 - Plugin slug: `moss-engineering-skill`
