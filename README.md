@@ -4,19 +4,18 @@ A portable software-engineering Agent Skill for Codex and supported ChatGPT desk
 
 ## Install from the GitHub plugin marketplace
 
-MOSS is distributed through this repository's Git-backed Codex plugin marketplace. Each user adds the public repository to their own Codex installation; no MOSS account, API key, or access to the maintainer's OpenAI account is required.
+MOSS is distributed through this repository's Git-backed plugin marketplace. Each user adds the public repository to their own Codex environment; no MOSS account, API key, or access to the maintainer's OpenAI account is required.
 
-### Codex CLI
+### Add the marketplace from Codex CLI
 
 Run these commands in a terminal:
 
 ```bash
 codex plugin marketplace add ms405755994-ops/MOSS-Engineering-skill --ref main
 codex plugin marketplace list
-codex
 ```
 
-In Codex, open the plugin browser with `/plugins`, choose **MOSS Engineering**, find **MOSS Engineering Skill**, and select **Install plugin**. Start a new session after installation.
+This registers and tracks the Git-backed marketplace source. To install the plugin, open the supported ChatGPT desktop app / Work mode or Codex in the ChatGPT desktop app, restart the app if needed, open the Plugins Directory, choose **MOSS Engineering**, and install **MOSS Engineering Skill**.
 
 To refresh or remove the marketplace later:
 
@@ -25,9 +24,9 @@ codex plugin marketplace upgrade moss-engineering
 codex plugin marketplace remove moss-engineering
 ```
 
-### ChatGPT desktop app / Codex desktop
+### Add it as a repository marketplace in the desktop app
 
-For a repository-scoped marketplace, clone this repository and open the repository folder in a supported ChatGPT desktop Work mode or Codex desktop workflow. Restart the desktop app, open the Plugins Directory, choose **MOSS Engineering**, and install **MOSS Engineering Skill**.
+Clone this repository and open the repository folder in a supported ChatGPT desktop Work mode or Codex desktop workflow. Restart the desktop app, open the Plugins Directory, choose **MOSS Engineering**, and install **MOSS Engineering Skill**.
 
 The repository marketplace is a user-added Git source. It is not an entry in the universal public Plugins Directory shared by ChatGPT and Codex. Availability of repo marketplaces depends on the client surface and version. The universal directory is a separate publication and review process.
 
