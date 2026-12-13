@@ -26,7 +26,7 @@ codex plugin marketplace remove moss-engineering
 
 ### Add it as a repository marketplace in the desktop app
 
-Clone this repository and open the repository folder in a supported ChatGPT desktop Work mode or Codex desktop workflow. Restart the desktop app, open the Plugins Directory, choose **MOSS Engineering**, and install **MOSS Engineering Skill**.
+Clone this repository and open the repository folder in ChatGPT desktop Work mode or in Codex within the ChatGPT desktop app. Restart the desktop app, open the Plugins Directory, choose **MOSS Engineering**, and install **MOSS Engineering Skill**.
 
 The repository marketplace is a user-added Git source. It is not an entry in the universal public Plugins Directory shared by ChatGPT and Codex. Availability of repo marketplaces depends on the client surface and version. The universal directory is a separate publication and review process.
 
