@@ -9,7 +9,7 @@ Requirements: a current Codex CLI version that supports plugin marketplaces and 
 1. Add the repository marketplace:
 
    ```bash
-   codex plugin marketplace add ms405755994-ops/MOSS-Engineering-skill --ref main
+   codex plugin marketplace add ms405755994-ops/MOSS-Engineering-skill --ref main --sparse .agents/plugins --sparse plugin
    ```
 
 2. Confirm that Codex has registered the marketplace:
