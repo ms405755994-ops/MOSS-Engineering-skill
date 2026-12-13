@@ -7,10 +7,8 @@
     {
       "name": "moss-engineering-skill",
       "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/ms405755994-ops/MOSS-Engineering-skill.git",
-        "path": "./plugin",
-        "ref": "main"
+        "source": "local",
+        "path": "./plugin"
       },
       "policy": {
         "installation": "AVAILABLE",
