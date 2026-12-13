@@ -2,7 +2,7 @@
 
 - Project ID is MOSS-Engineering-skill.
 - Current target is the 0.1.5 candidate for public identity separation and model routing. Historical 0.1.4-R2, R3 and R4 evidence remains local. The 0.1.5 handover is in the ignored candidate directory.
-- The GitHub repository is Public and contains the MIT License. The repository-scoped Git-backed marketplace is defined at `.agents/plugins/marketplace.json`; see [installation instructions](docs/INSTALLATION.md).
+- The GitHub repository is Public and contains the MIT License. The repository-scoped Git-backed marketplace is defined at `.agents/plugins/marketplace.json`; its plugin entry uses `source: local` and `path: ./plugin` because the package is in the same repository. See [installation instructions](docs/INSTALLATION.md).
 - Codex / ChatGPT desktop marketplace installation and runtime acceptance remain **UNVERIFIED** until tested in those host clients. Universal public Plugins Directory publication remains a separate process and is not claimed by the repository marketplace.
 - R2 local acceptance（本地归档，未公开） records final tests, checksums, host limitations and rollback. Cloud publication and real dual-host R2 validation remain UNVERIFIED.
 - Codex host supplied the 0.1.3 cache used as the feature baseline. Cloud release state was not rechecked for this task.
