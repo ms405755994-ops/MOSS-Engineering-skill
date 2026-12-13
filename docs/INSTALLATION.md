@@ -1,8 +1,8 @@
 # Installation and invocation
 
-MOSS is available from the public GitHub repository as a Git-backed Codex plugin marketplace. This route does not require the maintainer to publish through the universal OpenAI Plugins Directory.
+MOSS is available from the public GitHub repository as a Git-backed plugin marketplace. This route does not require the maintainer to publish through the universal OpenAI Plugins Directory.
 
-## Codex CLI
+## Register the marketplace from Codex CLI
 
 Requirements: a current Codex CLI version that supports plugin marketplaces and the `codex plugin marketplace` command.
 
@@ -18,16 +18,12 @@ Requirements: a current Codex CLI version that supports plugin marketplaces and 
    codex plugin marketplace list
    ```
 
-3. Start Codex and open the plugin browser:
-
-   ```bash
-   codex
-   ```
-
-   Then enter `/plugins`.
-
-4. Choose **MOSS Engineering**, select **MOSS Engineering Skill**, and choose **Install plugin**.
-5. Start a new Codex session and invoke the skill explicitly with `$moss-engineering-skill` or select it from the skill picker where supported.
+3. The command registers and tracks the Git-backed source. Use the supported ChatGPT desktop app / Work mode or Codex in the ChatGPT desktop app to install and test the local plugin:
+   - Open or restart the desktop app.
+   - Open the Plugins Directory.
+   - Choose **MOSS Engineering**.
+   - Select **MOSS Engineering Skill** and choose **Install plugin**.
+   - Start a new conversation or Codex session before testing.
 
 ### Refresh or remove
 
@@ -36,7 +32,7 @@ codex plugin marketplace upgrade moss-engineering
 codex plugin marketplace remove moss-engineering
 ```
 
-## ChatGPT desktop app / Codex desktop
+## Repository-scoped installation in ChatGPT desktop / Codex desktop
 
 The desktop app can read a repository-scoped marketplace at `.agents/plugins/marketplace.json`.
 
