@@ -32,6 +32,22 @@ The repository marketplace is a user-added Git source. It is not an entry in the
 
 See [installation details](docs/INSTALLATION.md), [privacy policy](PRIVACY.md), and [support / issue tracker](https://github.com/ms405755994-ops/MOSS-Engineering-skill/issues).
 
+### One-click Windows install / update
+
+Windows users can download and run [`scripts/install-moss.cmd`](https://raw.githubusercontent.com/ms405755994-ops/MOSS-Engineering-skill/main/scripts/install-moss.cmd). It detects an existing MOSS marketplace, refreshes it from GitHub, installs or refreshes the plugin, and verifies the installed version.
+
+- Choose the default profile for a normal single-profile Codex installation.
+- Choose the custom `CODEX_HOME` option for a separate Codex profile or dual-account setup.
+- The script scopes CLI operations to the selected `CODEX_HOME` for that process only. It does not edit system/user environment variables, copy authentication data, close Codex windows, or modify another profile.
+- If the selected profile's Codex configuration cannot be loaded, the script stops without trying to repair it.
+- Start a new Codex session (or restart the selected desktop app when convenient) after a successful update.
+
+Command-line usage for a known profile:
+
+```cmd
+install-moss.cmd --home "C:\\full\\path\\to\\CODEX_HOME"
+```
+
 ## Source and release layout
 
 - This directory is the canonical source and the public Git repository.
