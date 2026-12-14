@@ -49,6 +49,26 @@ The desktop app can read a repository-scoped marketplace at `.agents/plugins/mar
 
 Marketplace support and visibility can vary by client surface and version. This repository marketplace is a user-added Git source, not a listing in the universal public Plugins Directory. It should not be expected to appear automatically in ChatGPT web or in every account's global plugin search.
 
+## One-click Windows install / update
+
+Download and run [`scripts/install-moss.cmd`](https://raw.githubusercontent.com/ms405755994-ops/MOSS-Engineering-skill/main/scripts/install-moss.cmd).
+
+The script is intended for Windows 10/11 with Git for Windows and a Codex CLI that supports `codex plugin` and `codex plugin marketplace`.
+
+1. Run the CMD file.
+2. Select the default Codex profile for a normal single-profile installation, or choose the custom `CODEX_HOME` option for a separate profile / dual-account setup.
+3. Confirm the displayed target path.
+4. The script registers the marketplace if missing, upgrades the Git-backed marketplace, runs `codex plugin add moss-engineering-skill@moss-engineering`, and verifies the installed plugin via `codex plugin list --json`.
+5. Start a new Codex session or restart the selected desktop app when convenient.
+
+The script uses a process-local `CODEX_HOME` override and restores the caller's environment when it exits. It does not write user or machine environment variables, copy or alter `auth.json`, edit another profile, close running Codex windows, or change the Codex desktop Electron data directory. If the selected profile's configuration cannot be loaded (for example, because the installed CLI rejects a setting), the script stops and reports the error; it does not rewrite `config.toml`.
+
+For automation with a known profile, run:
+
+```cmd
+install-moss.cmd --home "C:\\full\\path\\to\\CODEX_HOME"
+```
+
 ## Direct Agent Skill installation (fallback)
 
 If a user's Codex client supports Agent Skills but not plugin marketplaces, install the Skill folder directly:
