@@ -55,9 +55,10 @@ def read_bundle(source):
         if not path.resolve().is_relative_to(source.parent.resolve()) or path.is_symlink():
             raise ValueError(f"Linked package input: {path}")
         target = f"skills/{SLUG}/scripts/{name}"
-        if target in files:
-            raise ValueError(f"Duplicate package input: {target}")
-        files[target] = path.read_bytes()
+        canonical = path.read_bytes()
+        if target in files and files[target] != canonical:
+            raise ValueError(f"Marketplace resource differs from its canonical source: {target}")
+        files[target] = canonical
     return files
 
 
@@ -140,7 +141,7 @@ def publish_local(output, data):
             temporary = Path(handle.name)
             handle.write(data)
         try:
-            # A same-directory hard link publishes complete bytes without replacing an existing ZIP.
+            # A same-directory hard link publishes complete bytes without replacing an existing file.
             os.link(temporary, output)
         except FileExistsError:
             if output.is_symlink() or not output.is_file() or output.read_bytes() != data:
@@ -152,17 +153,26 @@ def publish_local(output, data):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="validate without writing a ZIP")
-    parser.add_argument("--output", type=Path, help="destination ZIP; existing different output is preserved")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="validate the bundle and the Marketplace directory without writing")
+    mode.add_argument("--output", type=Path, help="destination ZIP; existing different output is preserved")
+    mode.add_argument("--materialize-marketplace", action="store_true",
+                      help="copy missing canonical resources into the existing plugin directory")
     args = parser.parse_args()
-    if args.check and args.output is not None:
-        parser.error("--check and --output cannot be used together")
     try:
         source = PROJECT / "plugin"
         files = read_bundle(source)
         version = validate(files)
-        if args.check:
-            print(f"PASS: {SLUG} {version}, {len(files)} source files validated")
+        if args.check or args.materialize_marketplace:
+            installed = read_source(source)
+            if args.materialize_marketplace:
+                for name in sorted(files.keys() - installed.keys()):
+                    publish_local(source / name, files[name])
+                installed = read_source(source)
+            validate(installed)
+            if installed != files:
+                raise ValueError("Marketplace directory differs from the validated bundle")
+            print(f"PASS: {SLUG} {version}, {len(installed)} Marketplace files validated")
             return 0
         output = args.output or PROJECT / "dist" / f"{SLUG}-{version}.zip"
         output = output.absolute()
