@@ -1,4 +1,4 @@
-# MOSS Engineering Skill
+# MOSS Skill
 
 A portable software-engineering Agent Skill for Codex and supported ChatGPT desktop workflows. MOSS guides project context, requirements, architecture, implementation, debugging, verification, security review, and handover.
 
@@ -55,6 +55,7 @@ install-moss.cmd --home "C:\\full\\path\\to\\CODEX_HOME"
 - `.agents/plugins/marketplace.json` declares the Git-backed repository marketplace.
 - `docs/` records project decisions, optional tool pins, and distribution procedures.
 - `scripts/` contains local packaging, evidence, and test helpers.
+- [`architecture-intelligence/`](architecture-intelligence/ARCHITECTURE_HEALTH.md) monitors architecture health, upstream projects, and benchmark evidence through GitHub Actions.
 - `dist/` contains generated candidates and detached test evidence. `backups/` contains the original P0 backup. Both are excluded from Git.
 - The sibling `MOSS-Engineering-skill-plugin` directory is the preserved 0.1.0 export. Future exports are generated from this repository.
 
