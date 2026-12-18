@@ -26,31 +26,47 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 class PublicGitHub:
-    def __init__(self):
+    def __init__(self, token=None):
         self.opener = urllib.request.build_opener(NoRedirect)
-        self.limited = False
+        self.token = token
+        self.limited = set()
 
     def get(self, path):
-        if self.limited:
+        if not re.fullmatch(r"/repos/" + REPO + r"(?:/releases/latest)?|/search/repositories\?[^\r\n]+", path):
+            raise ValueError("Unsupported public metadata endpoint.")
+        bucket = "search" if path.startswith("/search/") else "core"
+        return self._get(path, bucket, self.token)
+
+    def _get(self, path, bucket, token):
+        limit = (bucket, bool(token))
+        if limit in self.limited:
             return None, "rate-limit"
         request = urllib.request.Request(API + path, headers={
             "Accept": "application/vnd.github+json",
             "User-Agent": "moss-skill-intelligence-monitor",
             "X-GitHub-Api-Version": "2022-11-28",
         })
+        if token:
+            request.add_unredirected_header("Authorization", "Bearer " + token)
         try:
             with self.opener.open(request, timeout=8) as response:
                 payload = response.read(2_000_001)
-                self.limited = response.headers.get("X-RateLimit-Remaining") == "0"
+                if response.headers.get("X-RateLimit-Remaining") == "0":
+                    self.limited.add(limit)
             if len(payload) > 2_000_000:
                 return None, "response-too-large"
             parsed = json.loads(payload)
             return (parsed, "observed") if isinstance(parsed, dict) else (None, "invalid-response")
         except urllib.error.HTTPError as error:
             with error:
-                self.limited = error.code == 429 or (
-                    error.code == 403 and error.headers.get("X-RateLimit-Remaining") == "0")
-                return None, f"http-{error.code}"
+                code = error.code
+                limited = code == 429 or (code == 403 and (
+                    error.headers.get("X-RateLimit-Remaining") == "0" or error.headers.get("Retry-After")))
+            if limited:
+                self.limited.add(limit)
+            elif token and (code in (401, 403) or (code == 404 and "/releases/" not in path)):
+                return self._get(path, bucket, None)
+            return None, f"http-{code}"
         except (OSError, ValueError):
             return None, "request-failed"
 
@@ -110,7 +126,7 @@ def discover(client, known, now):
     queries = []
     for category, query in SEARCH.items():
         path = "/search/repositories?" + urllib.parse.urlencode({
-            "q": f"{query} pushed:>={(now.date() - timedelta(days=30)).isoformat()}",
+            "q": f"{query} is:public pushed:>={(now.date() - timedelta(days=30)).isoformat()}",
             "sort": "updated", "per_page": 5,
         })
         response, status = client.get(path)
@@ -121,7 +137,8 @@ def discover(client, known, now):
             continue
         for item in items[:5]:
             name = repository(item.get("full_name")) if isinstance(item, dict) else None
-            if name and name.lower() not in known and item.get("fork") is False:
+            if (name and name.lower() not in known and item.get("fork") is False
+                    and item.get("private") is False):
                 known.add(name.lower())
                 additions.append({
                     "repo": name, "scope": category, "review": "DISCOVERED",

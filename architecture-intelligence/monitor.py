@@ -173,6 +173,7 @@ def main():
     if args.semgrep_runtime_sha256 and not re.fullmatch(r"[0-9a-fA-F]{64}", args.semgrep_runtime_sha256):
         parser.error("Expected a Semgrep SHA-256 digest.")
     now = datetime.now(timezone.utc)
+    watch_token = os.environ.pop("MOSS_WATCH_TOKEN", None)
     identity = run_id(now)
     destination = output / identity
     if destination.exists():
@@ -191,7 +192,7 @@ def main():
                 data["security"].append(health.finding("Gitleaks CI coverage", "FAIL",
                                                        "Required Gitleaks scopes did not pass."))
             try:
-                data["watch"] = watch.collect(now.astimezone(SHANGHAI))
+                data["watch"] = watch.collect(now.astimezone(SHANGHAI), watch.PublicGitHub(watch_token))
             except (ValueError, KeyError, TypeError, OSError):
                 data["health"].append(health.finding("开源情报", "FAIL", "监测配置或工具锁无法读取。"))
         if args.mode in {"quarterly", "benchmark"}:

@@ -25,7 +25,7 @@ MOSS Skill 在仓库层维护架构健康、开源情报和 Claude Code 差距�
 
 GitHub 在默认分支调度 cron。公开仓库 60 天无活动可能暂停定时任务。首次启用由仓库维护者审查后将工作流纳入默认分支，在 Actions 手动触发三种工作流并检查产物。季度模式可用上游工作流的 `quarterly` 输入手动触发。[GitHub 定时任务说明](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
 
-在仓库根目录用 PowerShell 本地运行。输出父目录需在检出之外。三种默认任务不需要配置 GitHub Secrets。
+在仓库根目录用 PowerShell 本地运行。输出父目录需在检出之外。三种默认任务无需配置 GitHub Secrets。周报优先使用 Actions 自带的短期只读令牌读取公共元数据。若令牌权限不足，监控回到公开请求。遇到限流会保留部分报告，并等待下一次运行重新采集。[GitHub REST 限流说明](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)
 
 ```powershell
 python -B architecture-intelligence/monitor.py basic --run-tests --output "$env:TEMP/moss-intelligence"

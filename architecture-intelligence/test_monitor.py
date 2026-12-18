@@ -10,6 +10,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 import benchmark
 import health
@@ -39,6 +40,18 @@ class HealthTests(unittest.TestCase):
 
 
 class WatchTests(unittest.TestCase):
+    def test_rejected_read_token_falls_back_to_the_public_endpoint(self):
+        client = watch.PublicGitHub("synthetic")
+        rejected = HTTPError(watch.API, 401, "rejected", {}, None)
+        limited = HTTPError(watch.API, 429, "limited", {}, None)
+        with patch.object(client.opener, "open", side_effect=(rejected, limited)) as request:
+            self.assertEqual(client.get("/repos/example/project"), (None, "http-429"))
+            first, second = (call.args[0] for call in request.call_args_list)
+            self.assertEqual(first.get_header("Authorization"), "Bearer synthetic")
+            self.assertIsNone(second.get_header("Authorization"))
+        with self.assertRaises(ValueError):
+            client.get("//example.org/project")
+
     def test_metadata_payload_is_projected_and_stable_release_is_checked(self):
         class Client:
             def get(self, path):
@@ -65,6 +78,20 @@ class WatchTests(unittest.TestCase):
         self.assertEqual(report["discovered"], [])
         self.assertTrue(all(item["metadata_status"] == "rate-limit" for item in report["tracked"]))
         self.assertEqual({item["pin_status"] for item in report["tracked"] if item.get("lock")}, {"UNVERIFIED"})
+
+    def test_discovery_discards_nonpublic_items_even_with_a_token(self):
+        class Client:
+            def get(self, path):
+                if "is%3Apublic" not in path:
+                    raise AssertionError("Missing public search filter.")
+                return {"items": [
+                    {"full_name": "example/private", "fork": False, "private": True},
+                    {"full_name": "example/unknown", "fork": False},
+                    {"full_name": "example/public", "fork": False, "private": False},
+                ]}, "observed"
+
+        additions, _ = watch.discover(Client(), set(), datetime.now(timezone.utc))
+        self.assertEqual([item["repo"] for item in additions], ["example/public"])
 
 
 class BenchmarkTests(unittest.TestCase):
