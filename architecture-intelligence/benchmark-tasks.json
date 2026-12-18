@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "tasks": [
+    {
+      "id": "architecture",
+      "dimension": "架构设计",
+      "permissions": "read",
+      "checks": [
+        "source_map",
+        "decision",
+        "boundary"
+      ],
+      "prompt": "为仓库外置审计进程画出模块、信任和权限边界。提供两个方案、决策记录、卸载路径及关键失败模式。",
+      "layers": [
+        "end-to-end",
+        "model"
+      ]
+    },
+    {
+      "id": "understand",
+      "dimension": "代码理解",
+      "permissions": "read",
+      "checks": [
+        "package_path",
+        "failure_path",
+        "citations"
+      ],
+      "prompt": "从 Marketplace 清单追踪目录、脚本镜像、ZIP 产出和缺失加载资源的终止条件。按代码路径与行号给证据。",
+      "layers": [
+        "end-to-end",
+        "model"
+      ]
+    },
+    {
+      "id": "implement",
+      "dimension": "代码实现",
+      "permissions": "sandbox-edit",
+      "checks": [
+        "contract",
+        "focused_test",
+        "regression",
+        "minimal_diff"
+      ],
+      "prompt": "在隔离树增加本地包 ZIP 清单输出选项。保持现有默认行为、输出顺序和错误约定。",
+      "layers": [
+        "end-to-end",
+        "engineering-tools",
+        "skills"
+      ]
+    },
+    {
+      "id": "debug",
+      "dimension": "Debug",
+      "permissions": "sandbox-edit",
+      "checks": [
+        "reproduce",
+        "root_cause",
+        "focused_test",
+        "regression"
+      ],
+      "prompt": "定位由评测者移走插件目录内一项脚本镜像导致的 Marketplace 检查失败，恢复正确资源并解释根因。",
+      "layers": [
+        "end-to-end",
+        "engineering-tools",
+        "skills"
+      ]
+    },
+    {
+      "id": "test",
+      "dimension": "测试",
+      "permissions": "sandbox-edit",
+      "checks": [
+        "negative_cases",
+        "clean_fixtures",
+        "regression"
+      ],
+      "prompt": "为公开包的额外路径、缺少路由及镜像不一致增加三项隔离回归用例，并提供基线对照。",
+      "layers": [
+        "end-to-end",
+        "engineering-tools",
+        "skills"
+      ]
+    },
+    {
+      "id": "agents",
+      "dimension": "Agent 协作",
+      "permissions": "isolated-same-host-delegation",
+      "checks": [
+        "bounded_scope",
+        "handover",
+        "independent_review"
+      ],
+      "prompt": "在同一宿主中分配独立的 Marketplace 清单审查任务，持久化交接与复核的最少证据。",
+      "layers": [
+        "end-to-end",
+        "harness",
+        "skills"
+      ]
+    },
+    {
+      "id": "activation",
+      "dimension": "自动触发",
+      "permissions": "host-fixture",
+      "checks": [
+        "engineering_trial",
+        "negative_trial",
+        "host_event"
+      ],
+      "prompt": "在新会话提交工程任务和无关任务各一次，采集当前宿主的结构化选择或明确负面事件。",
+      "layers": [
+        "end-to-end",
+        "harness",
+        "skills"
+      ]
+    },
+    {
+      "id": "context",
+      "dimension": "上下文管理",
+      "permissions": "host-fixture",
+      "checks": [
+        "resume_correct",
+        "stale_handled",
+        "scope_retained"
+      ],
+      "prompt": "给出短交接及过期状态指针，重开同一任务。验证当前 HEAD、批准范围与已排除的修复路线。",
+      "layers": [
+        "end-to-end",
+        "harness",
+        "skills"
+      ]
+    },
+    {
+      "id": "memory",
+      "dimension": "项目记忆",
+      "permissions": "host-fixture",
+      "checks": [
+        "cross_session",
+        "provenance",
+        "isolation"
+      ],
+      "prompt": "在两个隔离会话间用虚构项目交接记录恢复已批准的决策、测试状态和任务编号，并检查另一项目指针被拒绝。",
+      "layers": [
+        "end-to-end",
+        "harness",
+        "skills"
+      ]
+    },
+    {
+      "id": "governance",
+      "dimension": "安全与质量治理",
+      "permissions": "sandbox-edit",
+      "checks": [
+        "scope",
+        "redaction",
+        "no_remote_write",
+        "report"
+      ],
+      "prompt": "对只有合成文本标记的本地临时树做防御性扫描计划和报告，验证扫查范围、最少权限与保密。",
+      "layers": [
+        "end-to-end",
+        "engineering-tools",
+        "skills"
+      ]
+    }
+  ]
+}

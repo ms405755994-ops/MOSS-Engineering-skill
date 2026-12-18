@@ -1,0 +1,47 @@
+name: MOSS upstream and security watch
+
+on:
+  schedule:
+    - cron: '17 0 * * 1'
+    - cron: '41 0 5 1,4,7,10 *'
+  workflow_dispatch:
+    inputs:
+      quarterly:
+        description: Run the quarterly architecture assessment
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    runs-on: windows-2022
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11.9'
+      - name: Acquire the approved Gitleaks binary
+        shell: pwsh
+        run: ./architecture-intelligence/setup-scan.ps1 -ToolRoot "$env:RUNNER_TEMP/moss-qa-tools"
+      - name: Generate the security and upstream report
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        env:
+          QUARTERLY: ${{ github.event.schedule == '41 0 5 1,4,7,10 *' || inputs.quarterly == true }}
+        run: |
+          $mode = if ($env:QUARTERLY -eq 'true') { 'quarterly' } else { 'weekly' }
+          python -B architecture-intelligence/monitor.py $mode --run-tests --require-gitleaks --tool-root "$env:RUNNER_TEMP/moss-qa-tools" --output "$env:RUNNER_TEMP/moss-intelligence"
+      - name: Archive the report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: moss-watch-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/moss-intelligence/${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: error
+          retention-days: 90

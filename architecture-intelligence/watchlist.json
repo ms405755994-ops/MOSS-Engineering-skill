@@ -1,0 +1,186 @@
+[
+  {
+    "repo": "anthropics/skills",
+    "scope": "Skills",
+    "review": "CANDIDATE",
+    "adoption": "官方示例及安装指南",
+    "maturity": "示例主线可追踪，逐项许可与宿主兼容性待查",
+    "overlap": "Skill 结构与编写指导",
+    "benefit": "参考可移植性验证方法",
+    "cost_risk": "低；不同素材可能有独立许可"
+  },
+  {
+    "repo": "anthropics/claude-plugins-official",
+    "scope": "Plugins",
+    "review": "CANDIDATE",
+    "adoption": "Anthropic 维护的官方插件目录",
+    "maturity": "目录有官方维护方，条目质量和授权逐项评估",
+    "overlap": "Marketplace 元数据",
+    "benefit": "比较目录清单及第三方审核流程",
+    "cost_risk": "低；目录和各插件许可需分别审查"
+  },
+  {
+    "repo": "anthropics/claude-code",
+    "scope": "Agent Harness",
+    "review": "CANDIDATE",
+    "adoption": "官方文档与支持渠道",
+    "maturity": "官方产品及版本渠道，具体功能依宿主与权限",
+    "overlap": "工程执行与自动触发",
+    "benefit": "建立真实对照、验证上下文续接",
+    "cost_risk": "高；仓库许可不能代表整个产品或服务"
+  },
+  {
+    "repo": "openai/codex",
+    "scope": "Agent Harness",
+    "review": "CANDIDATE",
+    "adoption": "官方 CLI、桌面和云端文档",
+    "maturity": "多宿主且有发行渠道，验收按版本及宿主区分",
+    "overlap": "MOSS 当前宿主",
+    "benefit": "核验触发、交接及权限证据",
+    "cost_risk": "中；CLI 事件不可外推到所有宿主"
+  },
+  {
+    "repo": "openai/skills",
+    "scope": "Skills",
+    "review": "CANDIDATE",
+    "adoption": "OpenAI 官方 Codex 技能目录",
+    "maturity": "目录可用于安装研究，单项运行需要复核",
+    "overlap": "触发与任务规范",
+    "benefit": "对照参考结构和安装边界",
+    "cost_risk": "低；逐项许可及工具权限"
+  },
+  {
+    "repo": "agentskills/agentskills",
+    "scope": "Agent Skills 标准",
+    "review": "CANDIDATE",
+    "adoption": "官方规范与生态页",
+    "maturity": "有公开规范及参考实现，版本与兼容性需固定",
+    "overlap": "SKILL.md 与资源布局",
+    "benefit": "作为跨宿主静态一致性参考",
+    "cost_risk": "低；宿主特有元数据仍需测试"
+  },
+  {
+    "repo": "google-gemini/gemini-cli",
+    "scope": "Google Gemini",
+    "review": "CANDIDATE",
+    "adoption": "Google 维护的公开 CLI 与文档",
+    "maturity": "公开发行渠道，当前服务及迁移政策需复核",
+    "overlap": "工程 Harness、上下文与扩展",
+    "benefit": "对照权限和技能迁移成本",
+    "cost_risk": "高；依赖认证、模型与宿主生命周期"
+  },
+  {
+    "repo": "microsoft/vscode",
+    "scope": "Microsoft 工具",
+    "review": "CANDIDATE",
+    "adoption": "微软发布和扩展生态文档",
+    "maturity": "公开发布、测试、维护与扩展文档",
+    "overlap": "编辑器及 Agent 接入",
+    "benefit": "参考扩展隔离和工程可观测性",
+    "cost_risk": "中；发行版与 Code OSS 许可边界"
+  },
+  {
+    "repo": "github/gh-aw",
+    "scope": "GitHub 工程工具",
+    "review": "CANDIDATE",
+    "adoption": "GitHub 官方项目文档",
+    "maturity": "公开自动化文档，单项目权限模式待验证",
+    "overlap": "自动报告及审批",
+    "benefit": "参考受控 GitHub 建议发布",
+    "cost_risk": "中；工作流权限和执行成本"
+  },
+  {
+    "repo": "bmad-code-org/BMAD-METHOD",
+    "scope": "架构与需求",
+    "review": "CANDIDATE",
+    "adoption": "官方安装与社区入口",
+    "maturity": "流程及版本可审，需本地对照",
+    "overlap": "需求、架构、Agent 协作",
+    "benefit": "抽取需求评审验收指标",
+    "cost_risk": "中；迁移角色流程，可能重复职责"
+  },
+  {
+    "repo": "Fission-AI/OpenSpec",
+    "scope": "架构与规格",
+    "review": "CANDIDATE",
+    "adoption": "公开支持工具文档",
+    "maturity": "MOSS 锁版本已有隔离验收",
+    "overlap": "规格、变更与任务清单",
+    "benefit": "保留现有职责，关注兼容和修复",
+    "cost_risk": "中；现有任务与规格迁移",
+    "lock": "openspec"
+  },
+  {
+    "repo": "obra/superpowers",
+    "scope": "工程执行",
+    "review": "CANDIDATE",
+    "adoption": "公开插件安装文档",
+    "maturity": "MOSS 锁版本已有隔离验收",
+    "overlap": "计划、TDD、调试及验收",
+    "benefit": "监测宿主支持和工作流回归",
+    "cost_risk": "中；自动调用行为和兼容变化",
+    "lock": "superpowers"
+  },
+  {
+    "repo": "OpenHands/OpenHands",
+    "scope": "Agent Harness",
+    "review": "CANDIDATE",
+    "adoption": "官方使用与部署文档",
+    "maturity": "有发行及部署文档，需实测隔离成本",
+    "overlap": "多步执行与任务记录",
+    "benefit": "学习可重复运行和隔离设计",
+    "cost_risk": "高；运行资源与权限管理"
+  },
+  {
+    "repo": "anomalyco/opencode",
+    "scope": "Agent Harness",
+    "review": "CANDIDATE",
+    "adoption": "公开安装与使用文档",
+    "maturity": "版本、交付和测试可审，宿主兼容待验证",
+    "overlap": "工程 Harness 及工具接入",
+    "benefit": "对照跨提供商配置的可移植性",
+    "cost_risk": "高；跨提供商兼容与凭证边界"
+  },
+  {
+    "repo": "gitleaks/gitleaks",
+    "scope": "安全扫描",
+    "review": "CANDIDATE",
+    "adoption": "官方 CLI 和 CI 集成文档",
+    "maturity": "MOSS 锁版本已有 Windows 验收",
+    "overlap": "现有密钥扫描",
+    "benefit": "关注规则兼容和漏报纠正",
+    "cost_risk": "中；基线、忽略配置及二进制来源",
+    "lock": "gitleaks"
+  },
+  {
+    "repo": "semgrep/semgrep",
+    "scope": "质量与安全",
+    "review": "CANDIDATE",
+    "adoption": "官方 OSS CLI 集成文档",
+    "maturity": "MOSS 锁版本已验收本地规则限定范围",
+    "overlap": "现有规则扫描",
+    "benefit": "关注误报、性能和受信运行时",
+    "cost_risk": "中；许可证、规则及安装环境",
+    "lock": "semgrep"
+  },
+  {
+    "repo": "promptfoo/promptfoo",
+    "scope": "测试与提示词",
+    "review": "CANDIDATE",
+    "adoption": "官方评估与 CI 文档",
+    "maturity": "公开测试与版本渠道，MOSS 无实测",
+    "overlap": "基准数据和评分",
+    "benefit": "参考可重复对照以及预算控制",
+    "cost_risk": "中；依赖、模型费用、数据出口"
+  },
+  {
+    "repo": "letta-ai/letta",
+    "scope": "持久记忆",
+    "review": "CANDIDATE",
+    "adoption": "官方自托管和 API 文档",
+    "maturity": "公开版本和运行文档，XMJY 适配待测",
+    "overlap": "项目记忆与交接",
+    "benefit": "对照记忆恢复、隔离和数据保留",
+    "cost_risk": "高；访问范围、隐私、状态迁移及成本"
+  }
+]
