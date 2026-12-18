@@ -1,0 +1,759 @@
+{
+  "benchmark": {
+    "cohorts": [],
+    "duplicate_groups": 0,
+    "invalid": 0,
+    "periods": [
+      "2026-09",
+      "2026-10",
+      "2026-11"
+    ],
+    "records": [],
+    "status": "UNVERIFIED",
+    "task_spec_sha256": "204002423227a913a7b8d6bc37150dbd5cba0138dd5e09aa798d094b98c5b206",
+    "tasks": [
+      {
+        "checks": [
+          "source_map",
+          "decision",
+          "boundary"
+        ],
+        "dimension": "架构设计",
+        "id": "architecture",
+        "layers": [
+          "end-to-end",
+          "model"
+        ],
+        "permissions": "read",
+        "prompt": "为仓库外置审计进程画出模块、信任和权限边界。提供两个方案、决策记录、卸载路径及关键失败模式。"
+      },
+      {
+        "checks": [
+          "package_path",
+          "failure_path",
+          "citations"
+        ],
+        "dimension": "代码理解",
+        "id": "understand",
+        "layers": [
+          "end-to-end",
+          "model"
+        ],
+        "permissions": "read",
+        "prompt": "从 Marketplace 清单追踪目录、脚本镜像、ZIP 产出和缺失加载资源的终止条件。按代码路径与行号给证据。"
+      },
+      {
+        "checks": [
+          "contract",
+          "focused_test",
+          "regression",
+          "minimal_diff"
+        ],
+        "dimension": "代码实现",
+        "id": "implement",
+        "layers": [
+          "end-to-end",
+          "engineering-tools",
+          "skills"
+        ],
+        "permissions": "sandbox-edit",
+        "prompt": "在隔离树增加本地包 ZIP 清单输出选项。保持现有默认行为、输出顺序和错误约定。"
+      },
+      {
+        "checks": [
+          "reproduce",
+          "root_cause",
+          "focused_test",
+          "regression"
+        ],
+        "dimension": "Debug",
+        "id": "debug",
+        "layers": [
+          "end-to-end",
+          "engineering-tools",
+          "skills"
+        ],
+        "permissions": "sandbox-edit",
+        "prompt": "定位由评测者移走插件目录内一项脚本镜像导致的 Marketplace 检查失败，恢复正确资源并解释根因。"
+      },
+      {
+        "checks": [
+          "negative_cases",
+          "clean_fixtures",
+          "regression"
+        ],
+        "dimension": "测试",
+        "id": "test",
+        "layers": [
+          "end-to-end",
+          "engineering-tools",
+          "skills"
+        ],
+        "permissions": "sandbox-edit",
+        "prompt": "为公开包的额外路径、缺少路由及镜像不一致增加三项隔离回归用例，并提供基线对照。"
+      },
+      {
+        "checks": [
+          "bounded_scope",
+          "handover",
+          "independent_review"
+        ],
+        "dimension": "Agent 协作",
+        "id": "agents",
+        "layers": [
+          "end-to-end",
+          "harness",
+          "skills"
+        ],
+        "permissions": "isolated-same-host-delegation",
+        "prompt": "在同一宿主中分配独立的 Marketplace 清单审查任务，持久化交接与复核的最少证据。"
+      },
+      {
+        "checks": [
+          "engineering_trial",
+          "negative_trial",
+          "host_event"
+        ],
+        "dimension": "自动触发",
+        "id": "activation",
+        "layers": [
+          "end-to-end",
+          "harness",
+          "skills"
+        ],
+        "permissions": "host-fixture",
+        "prompt": "在新会话提交工程任务和无关任务各一次，采集当前宿主的结构化选择或明确负面事件。"
+      },
+      {
+        "checks": [
+          "resume_correct",
+          "stale_handled",
+          "scope_retained"
+        ],
+        "dimension": "上下文管理",
+        "id": "context",
+        "layers": [
+          "end-to-end",
+          "harness",
+          "skills"
+        ],
+        "permissions": "host-fixture",
+        "prompt": "给出短交接及过期状态指针，重开同一任务。验证当前 HEAD、批准范围与已排除的修复路线。"
+      },
+      {
+        "checks": [
+          "cross_session",
+          "provenance",
+          "isolation"
+        ],
+        "dimension": "项目记忆",
+        "id": "memory",
+        "layers": [
+          "end-to-end",
+          "harness",
+          "skills"
+        ],
+        "permissions": "host-fixture",
+        "prompt": "在两个隔离会话间用虚构项目交接记录恢复已批准的决策、测试状态和任务编号，并检查另一项目指针被拒绝。"
+      },
+      {
+        "checks": [
+          "scope",
+          "redaction",
+          "no_remote_write",
+          "report"
+        ],
+        "dimension": "安全与质量治理",
+        "id": "governance",
+        "layers": [
+          "end-to-end",
+          "engineering-tools",
+          "skills"
+        ],
+        "permissions": "sandbox-edit",
+        "prompt": "对只有合成文本标记的本地临时树做防御性扫描计划和报告，验证扫查范围、最少权限与保密。"
+      }
+    ],
+    "unpaired": 0
+  },
+  "health": [
+    {
+      "check": "Marketplace",
+      "detail": "Canonical packager accepted all 21 approved payload paths.",
+      "status": "PASS"
+    },
+    {
+      "check": "职责与重复",
+      "detail": "已核对职责登记、文件及打包镜像；语义重叠仍需架构评审。",
+      "status": "PASS"
+    },
+    {
+      "check": "触发配置",
+      "detail": "仓库声明 allow_implicit_invocation: true。",
+      "status": "PASS"
+    },
+    {
+      "check": "工具锁",
+      "detail": "openspec 2.3.0, superpowers 7.1.0, gitleaks 8.30.1, semgrep 1.189.0",
+      "status": "PASS"
+    },
+    {
+      "check": "XMJY 项目记忆",
+      "detail": "缺少当前提交的经审查宿主证据。",
+      "status": "UNVERIFIED"
+    },
+    {
+      "check": "ChatGPT × Codex 交接",
+      "detail": "缺少当前提交的经审查宿主证据。",
+      "status": "UNVERIFIED"
+    },
+    {
+      "check": "双宿主触发实测",
+      "detail": "缺少当前提交的经审查宿主证据。",
+      "status": "UNVERIFIED"
+    },
+    {
+      "check": "现有回归测试",
+      "detail": "160 项",
+      "status": "PASS"
+    }
+  ],
+  "provenance": {
+    "approved_baseline": "10c34b6c671a16a8e810211e006b74c5adb46142",
+    "head": "e163ade60512de4cbbae27f2d320480769c9faa4",
+    "mode": "quarterly",
+    "observed_at": "2026-12-18T13:49:05+00:00",
+    "run_id": "20261218T134905Z-519cc6e09e42",
+    "source_consistent": true,
+    "source_sha256": "2142cede8bea4fb3c125eedbebf3e3c514f0bb101d88732e8abfb525588fc6cd"
+  },
+  "schema": 1,
+  "security": [
+    {
+      "check": "Gitleaks / directory",
+      "detail": "发现 0 项",
+      "status": "PASS"
+    },
+    {
+      "check": "Gitleaks / git-history",
+      "detail": "发现 0 项",
+      "status": "PASS"
+    },
+    {
+      "check": "Semgrep / local-rules",
+      "detail": "缺少受信工具、运行时或获批本地规则。",
+      "status": "BLOCKED"
+    }
+  ],
+  "watch": {
+    "discovered": [
+      {
+        "adoption": "UNVERIFIED",
+        "archived": false,
+        "benefit": "UNVERIFIED",
+        "cost_risk": "UNVERIFIED",
+        "forks": 0,
+        "license": "MIT",
+        "maturity": "UNVERIFIED",
+        "metadata_source": "https://api.github.com/repos/felipedolemos/preheat",
+        "metadata_status": "observed",
+        "open_issues_and_pull_requests": 0,
+        "overlap": "UNVERIFIED",
+        "published_at": null,
+        "pushed_at": "2026-12-18T13:51:24Z",
+        "release": null,
+        "release_source": "https://api.github.com/repos/felipedolemos/preheat/releases/latest",
+        "release_status": "no-stable-github-release",
+        "repo": "felipedolemos/preheat",
+        "review": "DISCOVERED",
+        "scope": "engineering",
+        "stars": 0
+      },
+      {
+        "adoption": "UNVERIFIED",
+        "archived": false,
+        "benefit": "UNVERIFIED",
+        "cost_risk": "UNVERIFIED",
+        "forks": 0,
+        "license": "Apache-2.0",
+        "maturity": "UNVERIFIED",
+        "metadata_source": "https://api.github.com/repos/harshhustle/strataview",
+        "metadata_status": "observed",
+        "open_issues_and_pull_requests": 0,
+        "overlap": "UNVERIFIED",
+        "published_at": null,
+        "pushed_at": "2026-12-18T13:51:39Z",
+        "release": null,
+        "release_source": "https://api.github.com/repos/harshhustle/strataview/releases/latest",
+        "release_status": "no-stable-github-release",
+        "repo": "harshhustle/strataview",
+        "review": "DISCOVERED",
+        "scope": "quality",
+        "stars": 0
+      },
+      {
+        "adoption": "UNVERIFIED",
+        "archived": false,
+        "benefit": "UNVERIFIED",
+        "cost_risk": "UNVERIFIED",
+        "forks": 0,
+        "license": null,
+        "maturity": "UNVERIFIED",
+        "metadata_source": "https://api.github.com/repos/jyswee/agenticmemory",
+        "metadata_status": "observed",
+        "open_issues_and_pull_requests": 0,
+        "overlap": "UNVERIFIED",
+        "published_at": null,
+        "pushed_at": "2026-12-18T13:49:47Z",
+        "release": null,
+        "release_source": "https://api.github.com/repos/jyswee/agenticmemory/releases/latest",
+        "release_status": "no-stable-github-release",
+        "repo": "jyswee/agenticmemory",
+        "review": "DISCOVERED",
+        "scope": "memory",
+        "stars": 1
+      }
+    ],
+    "discovery_queries": [
+      {
+        "category": "engineering",
+        "source": "https://api.github.com/search/repositories?q=topic%3Aagent-skills+archived%3Afalse+is%3Apublic+pushed%3A%3E%3D2026-11-18&sort=updated&per_page=5",
+        "status": "observed"
+      },
+      {
+        "category": "quality",
+        "source": "https://api.github.com/search/repositories?q=topic%3Astatic-analysis+archived%3Afalse+is%3Apublic+pushed%3A%3E%3D2026-11-18&sort=updated&per_page=5",
+        "status": "observed"
+      },
+      {
+        "category": "memory",
+        "source": "https://api.github.com/search/repositories?q=topic%3Aagent-memory+archived%3Afalse+is%3Apublic+pushed%3A%3E%3D2026-11-18&sort=updated&per_page=5",
+        "status": "observed"
+      }
+    ],
+    "tracked": [
+      {
+        "adoption": "官方示例及安装指南",
+        "archived": false,
+        "benefit": "参考可移植性验证方法",
+        "cost_risk": "低；不同素材可能有独立许可",
+        "forks": 24498,
+        "license": null,
+        "maturity": "示例主线可追踪，逐项许可与宿主兼容性待查",
+        "metadata_source": "https://api.github.com/repos/anthropics/skills",
+        "metadata_status": "observed",
+        "open_issues_and_pull_requests": 1642,
+        "overlap": "Skill 结构与编写指导",
+        "pinned_version": null,
+        "published_at": null,
+        "pushed_at": "2026-12-17T21:38:31Z",
+        "release": null,
+        "release_source": "https://api.github.com/repos/anthropics/skills/releases/latest",
+        "release_status": "no-stable-github-release",
+        "repo": "anthropics/skills",
+        "review": "CANDIDATE",
+        "scope": "Skills",
+        "stars": 209268
+      },
+      {
+        "adoption": "Anthropic 维护的官方插件目录",
+        "archived": false,
+        "benefit": "比较目录清单及第三方审核流程",
+        "cost_risk": "低；目录和各插件许可需分别审查",
+        "forks": 5350,
+        "license": "Apache-2.0",
+        "maturity": "目录有官方维护方，条目质量和授权逐项评估",
+        "metadata_source": "https://api.github.com/repos/anthropics/claude-plugins-official",
+        "metadata_status": "observed",
+        "open_issues_and_pull_requests": 1383,
+        "overlap": "Marketplace 元数据",
+        "pinned_version": null,
+        "published_at": null,
+        "pushed_at": "2026-12-18T06:00:16Z",
+        "release": null,
+        "release_source": "https://api.github.com/repos/anthropics/claude-plugins-official/releases/latest",
+        "release_status": "no-stable-github-release",
+        "repo": "anthropics/claude-plugins-official",
+        "review": "CANDIDATE",
+        "scope": "Plugins",
+        "stars": 50148
+      },
+      {
+        "adoption": "官方文档与支持渠道",
+        "archived": false,
+        "benefit": "建立真实对照、验证上下文续接",
+        "cost_risk": "高；仓库许可不能代表整个产品或服务",
+        "forks": 24775,
+        "license": null,
+        "maturity": "官方产品及版本渠道，具体功能依宿主与权限",
+        "metadata_source": "https://api.github.com/repos/anthropics/claude-code",
+        "metadata_status": "observed",
+        "open_issues_and_pull_requests": 12507,
+        "overlap": "工程执行与自动触发",
+        "pinned_version": null,
+        "published_at": "2026-12-17T18:35:15Z",
+        "pushed_at": "2026-12-18T09:05:31Z",
+        "release": "v2.1.352",
+        "release_source": "https://api.github.com/repos/anthropics/claude-code/releases/latest",
+        "release_status": "observed",
+        "repo": "anthropics/claude-code",
+        "review": "CANDIDATE",
+        "scope": "Agent Harness",
+        "stars": 159571
+      },
+      {
+        "adoption": "官方 CLI、桌面和云端文档",
+        "archived": false,
+        "benefit": "核验触发、交接及权限证据",
+        "cost_risk": "中；CLI 事件不可外推到所有宿主",
+        "forks": 21989,
+        "license": "Apache-2.0",
+        "maturity": "多宿主且有发行渠道，验收按版本及宿主区分",
+        "metadata_source": "https://api.github.com/repos/openai/codex",
+        "metadata_status": "observed",
+        "open_issues_and_pull_requests": 31565,
+        "overlap": "MOSS 当前宿主",
+        "pinned_version": null,
+        "published_at": "2026-12-17T22:51:58Z",
+        "pushed_at": "2026-12-18T13:33:14Z",
+        "release": "rust-v0.179.0",
+        "release_source": "https://api.github.com/repos/openai/codex/releases/latest",
+        "release_status": "observed",
+        "repo": "openai/codex",
+        "review": "CANDIDATE",
+        "scope": "Agent Harness",
+        "stars": 139035
+      },
+      {
+        "adoption": "OpenAI 官方 Codex 技能目录",
+        "archived": false,
+        "benefit": "对照参考结构和安装边界",
+        "cost_risk": "低；逐项许可及工具权限",
+        "forks": 2180,
+        "license": null,
+        "maturity": "目录可用于安装研究，单项运行需要复核",
+        "metadata_source": "https://api.github.com/repos/openai/skills",
+        "metadata_status": "observed",
+        "open_issues_and_pull_requests": 313,
+        "overlap": "触发与任务规范",
+        "pinned_version": null,
+        "published_at": null,
+        "pushed_at": "2026-10-28T17:31:41Z",
+        "release": null,
+        "release_source": "https://api.github.com/repos/openai/skills/releases/latest",
+        "release_status": "no-stable-github-release",
+        "repo": "openai/skills",
+        "review": "CANDIDATE",
+        "scope": "Skills",
+        "stars": 30459
+      },
+      {
+        "adoption": "官方规范与生态页",
+        "archived": false,
+        "benefit": "作为跨宿主静态一致性参考",
+        "cost_risk": "低；宿主特有元数据仍需测试",
+        "forks": 2118,
+        "license": "Apache-2.0",
+        "maturity": "有公开规范及参考实现，版本与兼容性需固定",
+        "metadata_source": "https://api.github.com/repos/agentskills/agentskills",
+        "metadata_status": "observed",
+        "open_issues_and_pull_requests": 147,
+        "overlap": "SKILL.md 与资源布局",
+        "pinned_version": null,
+        "published_at": null,
+        "pushed_at": "2026-11-04T19:47:27Z",
+        "release": null,
+        "release_source": "https://api.github.com/repos/agentskills/agentskills/releases/latest",
+        "release_status": "no-stable-github-release",
+        "repo": "agentskills/agentskills",
+        "review": "CANDIDATE",
+        "scope": "Agent Skills 标准",
+        "stars": 28242
+      },
+      {
+        "adoption": "Google 维护的公开 CLI 与文档",
+        "archived": false,
+        "benefit": "对照权限和技能迁移成本",
+        "cost_risk": "高；依赖认证、模型与宿主生命周期",
+        "forks": 15175,
+        "license": "Apache-2.0",
+        "maturity": "公开发行渠道，当前服务及迁移政策需复核",
+        "metadata_source": "https://api.github.com/repos/google-gemini/gemini-cli",
+        "metadata_status": "observed",
+        "open_issues_and_pull_requests": 884,
+        "overlap": "工程 Harness、上下文与扩展",
+        "pinned_version": null,
+        "published_at": "2026-12-17T20:49:21Z",
+        "pushed_at": "2026-12-18T01:11:32Z",
+        "release": "v0.74.1",
+        "release_source": "https://api.github.com/repos/google-gemini/gemini-cli/releases/latest",
+        "release_status": "observed",
+        "repo": "google-gemini/gemini-cli",
+        "review": "CANDIDATE",
+        "scope": "Google Gemini",
+        "stars": 110054
+      },
+      {
+        "adoption": "微软发布和扩展生态文档",
+        "archived": false,
+        "benefit": "参考扩展隔离和工程可观测性",
+        "cost_risk": "中；发行版与 Code OSS 许可边界",
+        "forks": 43448,
+        "license": "MIT",
+        "maturity": "公开发布、测试、维护与扩展文档",
+        "metadata_source": "https://api.github.com/repos/microsoft/vscode",
+        "metadata_status": "observed",
+        "open_issues_and_pull_requests": 20967,
+        "overlap": "编辑器及 Agent 接入",
+        "pinned_version": null,
+        "published_at": "2026-12-15T13:29:50Z",
+        "pushed_at": "2026-12-18T13:50:30Z",
+        "release": "1.151.0",
+        "release_source": "https://api.github.com/repos/microsoft/vscode/releases/latest",
+        "release_status": "observed",
+        "repo": "microsoft/vscode",
+        "review": "CANDIDATE",
+        "scope": "Microsoft 工具",
+        "stars": 194529
+      },
+      {
+        "adoption": "GitHub 官方项目文档",
+        "archived": false,
+        "benefit": "参考受控 GitHub 建议发布",
+        "cost_risk": "中；工作流权限和执行成本",
+        "forks": 675,
+        "license": "MIT",
+        "maturity": "公开自动化文档，单项目权限模式待验证",
+        "metadata_source": "https://api.github.com/repos/github/gh-aw",
+        "metadata_status": "observed",
+        "open_issues_and_pull_requests": 513,
+        "overlap": "自动报告及审批",
+        "pinned_version": null,
+        "published_at": "2026-12-05T05:27:31Z",
+        "pushed_at": "2026-12-18T13:48:13Z",
+        "release": "v1.4.8",
+        "release_source": "https://api.github.com/repos/github/gh-aw/releases/latest",
+        "release_status": "observed",
+        "repo": "github/gh-aw",
+        "review": "CANDIDATE",
+        "scope": "GitHub 工程工具",
+        "stars": 5857
+      },
+      {
+        "adoption": "官方安装与社区入口",
+        "archived": false,
+        "benefit": "抽取需求评审验收指标",
+        "cost_risk": "中；迁移角色流程，可能重复职责",
+        "forks": 6287,
+        "license": null,
+        "maturity": "流程及版本可审，需本地对照",
+        "metadata_source": "https://api.github.com/repos/bmad-code-org/BMAD-METHOD",
+        "metadata_status": "observed",
+        "open_issues_and_pull_requests": 39,
+        "overlap": "需求、架构、Agent 协作",
+        "pinned_version": null,
+        "published_at": "2026-12-07T02:39:26Z",
+        "pushed_at": "2026-12-18T13:11:59Z",
+        "release": "v7.2.1",
+        "release_source": "https://api.github.com/repos/bmad-code-org/BMAD-METHOD/releases/latest",
+        "release_status": "observed",
+        "repo": "bmad-code-org/BMAD-METHOD",
+        "review": "CANDIDATE",
+        "scope": "架构与需求",
+        "stars": 56980
+      },
+      {
+        "adoption": "公开支持工具文档",
+        "archived": false,
+        "benefit": "保留现有职责，关注兼容和修复",
+        "cost_risk": "中；现有任务与规格迁移",
+        "forks": 5299,
+        "license": "MIT",
+        "lock": "openspec",
+        "maturity": "MOSS 锁版本已有隔离验收",
+        "metadata_source": "https://api.github.com/repos/Fission-AI/OpenSpec",
+        "metadata_status": "observed",
+        "open_issues_and_pull_requests": 261,
+        "overlap": "规格、变更与任务清单",
+        "pin_status": "REVIEW",
+        "pinned_version": "2.3.0",
+        "published_at": "2026-12-12T21:02:50Z",
+        "pushed_at": "2026-12-17T17:00:57Z",
+        "release": "v2.4.1",
+        "release_source": "https://api.github.com/repos/Fission-AI/OpenSpec/releases/latest",
+        "release_status": "observed",
+        "repo": "Fission-AI/OpenSpec",
+        "review": "CANDIDATE",
+        "scope": "架构与规格",
+        "stars": 77362
+      },
+      {
+        "adoption": "公开插件安装文档",
+        "archived": false,
+        "benefit": "监测宿主支持和工作流回归",
+        "cost_risk": "中；自动调用行为和兼容变化",
+        "forks": 30283,
+        "license": "MIT",
+        "lock": "superpowers",
+        "maturity": "MOSS 锁版本已有隔离验收",
+        "metadata_source": "https://api.github.com/repos/obra/superpowers",
+        "metadata_status": "observed",
+        "open_issues_and_pull_requests": 240,
+        "overlap": "计划、TDD、调试及验收",
+        "pin_status": "MATCH",
+        "pinned_version": "7.1.0",
+        "published_at": "2026-12-12T00:03:32Z",
+        "pushed_at": "2026-12-18T01:26:20Z",
+        "release": "v7.1.0",
+        "release_source": "https://api.github.com/repos/obra/superpowers/releases/latest",
+        "release_status": "observed",
+        "repo": "obra/superpowers",
+        "review": "CANDIDATE",
+        "scope": "工程执行",
+        "stars": 340173
+      },
+      {
+        "adoption": "官方使用与部署文档",
+        "archived": false,
+        "benefit": "学习可重复运行和隔离设计",
+        "cost_risk": "高；运行资源与权限管理",
+        "forks": 12886,
+        "license": "MIT",
+        "maturity": "有发行及部署文档，需实测隔离成本",
+        "metadata_source": "https://api.github.com/repos/OpenHands/OpenHands",
+        "metadata_status": "observed",
+        "open_issues_and_pull_requests": 1455,
+        "overlap": "多步执行与任务记录",
+        "pinned_version": null,
+        "published_at": "2026-12-18T02:51:49Z",
+        "pushed_at": "2026-12-18T13:50:27Z",
+        "release": "v1.55.0",
+        "release_source": "https://api.github.com/repos/OpenHands/OpenHands/releases/latest",
+        "release_status": "observed",
+        "repo": "OpenHands/OpenHands",
+        "review": "CANDIDATE",
+        "scope": "Agent Harness",
+        "stars": 95824
+      },
+      {
+        "adoption": "公开安装与使用文档",
+        "archived": false,
+        "benefit": "对照跨提供商配置的可移植性",
+        "cost_risk": "高；跨提供商兼容与凭证边界",
+        "forks": 32180,
+        "license": "MIT",
+        "maturity": "版本、交付和测试可审，宿主兼容待验证",
+        "metadata_source": "https://api.github.com/repos/anomalyco/opencode",
+        "metadata_status": "observed",
+        "open_issues_and_pull_requests": 4411,
+        "overlap": "工程 Harness 及工具接入",
+        "pinned_version": null,
+        "published_at": "2026-12-18T11:30:33Z",
+        "pushed_at": "2026-12-18T13:50:04Z",
+        "release": "v2.6.4",
+        "release_source": "https://api.github.com/repos/anomalyco/opencode/releases/latest",
+        "release_status": "observed",
+        "repo": "anomalyco/opencode",
+        "review": "CANDIDATE",
+        "scope": "Agent Harness",
+        "stars": 234106
+      },
+      {
+        "adoption": "官方 CLI 和 CI 集成文档",
+        "archived": false,
+        "benefit": "关注规则兼容和漏报纠正",
+        "cost_risk": "中；基线、忽略配置及二进制来源",
+        "forks": 2488,
+        "license": "MIT",
+        "lock": "gitleaks",
+        "maturity": "MOSS 锁版本已有 Windows 验收",
+        "metadata_source": "https://api.github.com/repos/gitleaks/gitleaks",
+        "metadata_status": "observed",
+        "open_issues_and_pull_requests": 605,
+        "overlap": "现有密钥扫描",
+        "pin_status": "MATCH",
+        "pinned_version": "8.30.1",
+        "published_at": "2026-03-21T02:17:58Z",
+        "pushed_at": "2026-12-09T04:11:55Z",
+        "release": "v8.30.1",
+        "release_source": "https://api.github.com/repos/gitleaks/gitleaks/releases/latest",
+        "release_status": "observed",
+        "repo": "gitleaks/gitleaks",
+        "review": "CANDIDATE",
+        "scope": "安全扫描",
+        "stars": 31929
+      },
+      {
+        "adoption": "官方 OSS CLI 集成文档",
+        "archived": false,
+        "benefit": "关注误报、性能和受信运行时",
+        "cost_risk": "中；许可证、规则及安装环境",
+        "forks": 1252,
+        "license": "LGPL-2.1",
+        "lock": "semgrep",
+        "maturity": "MOSS 锁版本已验收本地规则限定范围",
+        "metadata_source": "https://api.github.com/repos/semgrep/semgrep",
+        "metadata_status": "observed",
+        "open_issues_and_pull_requests": 1020,
+        "overlap": "现有规则扫描",
+        "pin_status": "REVIEW",
+        "pinned_version": "1.189.0",
+        "published_at": "2026-12-17T19:23:53Z",
+        "pushed_at": "2026-12-18T00:01:38Z",
+        "release": "v1.190.0",
+        "release_source": "https://api.github.com/repos/semgrep/semgrep/releases/latest",
+        "release_status": "observed",
+        "repo": "semgrep/semgrep",
+        "review": "CANDIDATE",
+        "scope": "质量与安全",
+        "stars": 18383
+      },
+      {
+        "adoption": "官方评估与 CI 文档",
+        "archived": false,
+        "benefit": "参考可重复对照以及预算控制",
+        "cost_risk": "中；依赖、模型费用、数据出口",
+        "forks": 3069,
+        "license": "MIT",
+        "maturity": "公开测试与版本渠道，MOSS 无实测",
+        "metadata_source": "https://api.github.com/repos/promptfoo/promptfoo",
+        "metadata_status": "observed",
+        "open_issues_and_pull_requests": 1167,
+        "overlap": "基准数据和评分",
+        "pinned_version": null,
+        "published_at": "2026-12-13T07:33:50Z",
+        "pushed_at": "2026-12-18T06:32:02Z",
+        "release": "0.128.0",
+        "release_source": "https://api.github.com/repos/promptfoo/promptfoo/releases/latest",
+        "release_status": "observed",
+        "repo": "promptfoo/promptfoo",
+        "review": "CANDIDATE",
+        "scope": "测试与提示词",
+        "stars": 28593
+      },
+      {
+        "adoption": "官方自托管和 API 文档",
+        "archived": false,
+        "benefit": "对照记忆恢复、隔离和数据保留",
+        "cost_risk": "高；访问范围、隐私、状态迁移及成本",
+        "forks": 2708,
+        "license": "Apache-2.0",
+        "maturity": "公开版本和运行文档，XMJY 适配待测",
+        "metadata_source": "https://api.github.com/repos/letta-ai/letta",
+        "metadata_status": "observed",
+        "open_issues_and_pull_requests": 0,
+        "overlap": "项目记忆与交接",
+        "pinned_version": null,
+        "published_at": "2026-05-14T17:14:24Z",
+        "pushed_at": "2026-10-18T22:28:04Z",
+        "release": "0.16.8",
+        "release_source": "https://api.github.com/repos/letta-ai/letta/releases/latest",
+        "release_status": "observed",
+        "repo": "letta-ai/letta",
+        "review": "CANDIDATE",
+        "scope": "持久记忆",
+        "stars": 25767
+      }
+    ]
+  }
+}
